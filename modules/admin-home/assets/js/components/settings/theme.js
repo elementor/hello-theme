@@ -50,7 +50,7 @@ export const Theme = () => {
 				label={__('Deregister Hello theme.css', 'hello-elementor')}
 				onSwitchClick={() => updateSetting('HELLO_THEME', !helloTheme)}
 				description={__(
-					'What it does: Turns off CSS reset rules by disabling the theme’s reset stylesheet. CSS reset rules make sure your website looks the same in different browsers.',
+					'What it does: Turns off the theme’s default styling for WordPress elements by disabling the theme’s theme.css stylesheet. This covers elements such as the comments area, pagination, archive pages and image alignment classes.',
 					'hello-elementor',
 				)}
 				code={`<link rel="stylesheet" href="${window.location.origin}/wp-content/themes/hello-elementor/assets/css/theme.css" />`}
