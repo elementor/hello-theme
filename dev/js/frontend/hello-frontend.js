@@ -2,6 +2,7 @@ class elementorHelloThemeHandler {
 	constructor() {
 		this.initSettings();
 		this.initElements();
+		this.closeMenuItems = this.closeMenuItems.bind(this);
 		this.bindEvents();
 	}
 
@@ -49,17 +50,7 @@ class elementorHelloThemeHandler {
 			);
 	}
 
-	closeMenuItems() {
-		this.elements.menuToggleHolder.classList.remove('elementor-active');
-		this.elements.window.removeEventListener('resize', () =>
-			this.closeMenuItems(),
-		);
-	}
-
-	handleMenuToggle() {
-		const isDropdownVisible =
-			!this.elements.menuToggleHolder.classList.contains('elementor-active');
-
+	setMenuState(isDropdownVisible) {
 		this.elements.menuToggle.setAttribute('aria-expanded', isDropdownVisible);
 		this.elements.dropdownMenu.setAttribute('aria-hidden', !isDropdownVisible);
 		this.elements.dropdownMenu.inert = !isDropdownVisible;
@@ -74,14 +65,20 @@ class elementorHelloThemeHandler {
 			.forEach((item) => item.classList.remove('elementor-active'));
 
 		if (isDropdownVisible) {
-			this.elements.window.addEventListener('resize', () =>
-				this.closeMenuItems(),
-			);
+			this.elements.window.addEventListener('resize', this.closeMenuItems);
 		} else {
-			this.elements.window.removeEventListener('resize', () =>
-				this.closeMenuItems(),
-			);
+			this.elements.window.removeEventListener('resize', this.closeMenuItems);
 		}
+	}
+
+	closeMenuItems() {
+		this.setMenuState(false);
+	}
+
+	handleMenuToggle() {
+		this.setMenuState(
+			!this.elements.menuToggleHolder.classList.contains('elementor-active'),
+		);
 	}
 
 	handleMenuChildren(event) {
