@@ -9,13 +9,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'hello_elementor_tweak_settings', 0 );
 
+/**
+ * Get the theme Settings_Controller.
+ *
+ * Returns null when the AdminHome module is disabled through the
+ * `hello-plus-theme/modules/admin-home/is-active` filter, so callers
+ * can bail out instead of causing a fatal error.
+ *
+ * @return Settings_Controller|null
+ */
+function hello_elementor_get_settings_controller() {
+	$admin_home = Theme::instance()->get_module( 'AdminHome' );
+
+	if ( ! $admin_home ) {
+		return null;
+	}
+
+	return $admin_home->get_component( 'Settings_Controller' );
+}
+
 function hello_elementor_tweak_settings() {
-	/**
-	 * @var Settings_Controller $settings_controller
-	 */
-	$settings_controller = Theme::instance()
-								->get_module( 'AdminHome' )
-								->get_component( 'Settings_Controller' );
+	$settings_controller = hello_elementor_get_settings_controller();
+
+	if ( ! $settings_controller ) {
+		return;
+	}
 
 	$settings_controller->legacy_register_settings();
 }
@@ -25,12 +43,11 @@ function hello_elementor_tweak_settings() {
  * @deprecated 3.4.0
  */
 function hello_elementor_register_settings( $settings_group, $settings ) {
-	/**
-	 * @var Settings_Controller $settings_controller
-	 */
-	$settings_controller = Theme::instance()
-								->get_module( 'AdminHome' )
-								->get_component( 'Settings_Controller' );
+	$settings_controller = hello_elementor_get_settings_controller();
+
+	if ( ! $settings_controller ) {
+		return;
+	}
 
 	$settings_controller->register_settings( $settings_group, $settings );
 }
@@ -41,12 +58,11 @@ function hello_elementor_register_settings( $settings_group, $settings ) {
  * @deprecated 3.4.0
  */
 function hello_elementor_do_tweak( $setting, $tweak_callback ) {
-	/**
-	 * @var Settings_Controller $settings_controller
-	 */
-	$settings_controller = Theme::instance()
-								->get_module( 'AdminHome' )
-								->get_component( 'Settings_Controller' );
+	$settings_controller = hello_elementor_get_settings_controller();
+
+	if ( ! $settings_controller ) {
+		return;
+	}
 
 	$settings_controller->apply_setting( $setting, $tweak_callback );
 }
@@ -57,12 +73,11 @@ function hello_elementor_do_tweak( $setting, $tweak_callback ) {
  * @deprecated 3.4.0
  */
 function hello_elementor_render_tweaks( $settings_group, $settings ) {
-	/**
-	 * @var Settings_Controller $settings_controller
-	 */
-	$settings_controller = Theme::instance()
-								->get_module( 'AdminHome' )
-								->get_component( 'Settings_Controller' );
+	$settings_controller = hello_elementor_get_settings_controller();
+
+	if ( ! $settings_controller ) {
+		return;
+	}
 
 	$settings_controller->apply_settings( $settings_group, $settings );
 }
